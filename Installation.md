@@ -24,7 +24,7 @@
 ## SOCKS Proxy support
 In step 5, use `pipx install "trakt-scrobbler[socks]"`. Replace `install` with `upgrade` if you have already installed the scrobbler. See [Configuration Reference](#reference) section to see how to set up the proxy.
 ## Notification support in Linux
-   * For normal notifications, use `libnotify`. Nothing fancy, simple installation. 
+* For normal notifications, use `libnotify`. Nothing fancy, simple installation. 
     *   Arch/Manjaro: `pacman -S libnotify`
     *   Ubuntu: `apt install libnotify-bin`
 *   For updatable notifications, use [`pygobject`](https://github.com/GNOME/pygobject). This allows a later notifications to replace a previous one, useful when multiple actions are done is a short span of time. Installation can be painful, and increases the dependencies a lot.
