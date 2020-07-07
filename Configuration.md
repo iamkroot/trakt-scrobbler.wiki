@@ -1,4 +1,4 @@
-
+# Overview
 *   The config is stored in [YAML](https://yaml.org) format.
 
 *   Most parameters have default values, stored in [`config_default.yaml`](trakt_scrobbler/config_default.yaml). 
