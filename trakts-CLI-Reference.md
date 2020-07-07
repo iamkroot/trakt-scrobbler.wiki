@@ -1,66 +1,187 @@
 
 All commands have descriptive help messages available. So in case of doubt, simply add `--help` to the (sub)command to see the help docs (Example: `trakts autostart --help` and `trakts --help`). For reference, the various available commands are:
 
-*   `auth`: Shows the status of the trakt authentication. If no token is found, or if the token in expired, it runs the authetication flow for trakt.tv  
-    You can pass `--force` option to make it ignore the existing token, and force the authentication again.
+## auth
+Shows the status of the trakt authentication. If no token is found, or if the token in expired, it runs the authetication flow for [trakt.tv](https://trakt.tv).
 
-*   `autostart`: Controls the autostart behaviour of the scrobbler
+```bash
+$ trakts auth
+```
 
-*   `backlog`: Manage the backlog of watched media yet to be synced with trakt servers (mostly due to internet connectivity issues). Read [this](#backlog-cleaner) for more info
+### Options
+* `--force`: Ignore the existing token, and force the authentication again.
 
-    *   `list`: Lists all the files in the backlog
+## autostart
+Controls the autostart behaviour of the scrobbler.
 
-    *   `clear`: Try to add the unsynced files to trakt history
+```bash
+$ trakts autostart <subcommand>
+```
 
-*   `config`: Edits the scrobbler config settings. See [Configuration](#configuration) section for more details
+### Subcommands
+#### enable
+Registers the app to be started automatically with computer startup.
 
-    *   `list`: This command will list the parameters in the config, along with their current values.
-          Eg: `trakts config list`
+#### disable
+Disables app autostart.
 
-            players.monitored = ['mpv', 'vlc']
-            players.skip_interval = 5
-            general.enable_notifs = True
-            fileinfo.whitelist = ['/path/to/movies', '/path/to/anime', '/path/to/TV']
+## backlog
+Manage the backlog of watched media yet to be synced with trakt servers (mostly due to internet connectivity issues). Read [this](https://github.com/iamkroot/trakt-scrobbler/wiki/How-It-Works#backlog-cleaner) for more info.
 
-          Additionally, it also accepts a `--all` option, which can be used to list *ALL* the config parameters, including those not overriden by the user.
+```bash
+$ trakts backlog <subcommand>
+```
 
-    *   `set`: Set the value for a config parameter.
+### Subcommands
+#### list
+Lists all the files in the backlog.
 
-        *   Separate multiple values with spaces. 
-              Eg: `trakts config set players.monitored mpv vlc mpc-be`
+#### clear
+Try to add the unsynced files to trakt history.
 
-                User config updated with 'players.monitored = ['mpv', 'vlc', 'mpc-be']'
+## config
+Edits the scrobbler config settings. See [Configuration](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration) section for more details.
 
-        *   For values containing space(s), surround them with double-quotes. 
-              Eg: `trakts config set fileinfo.whitelist D:\Media\Movies "C:\Users\My Name\Shows"`
+```bash
+$ trakts config <subcommand>
+```
 
-                User config updated with 'fileinfo.whitelist = ['D:\\Media\\Movies', 'C:\\Users\\My Name\\Shows']'
+### Subcommands
+#### list
+This command will list the parameters in the config, along with their current values.
+```bash
+$ trakts config list
+players.monitored = ['mpv', 'vlc']
+players.skip_interval = 5
+general.enable_notifs = True
+fileinfo.whitelist = ['/path/to/movies', '/path/to/anime', '/path/to/TV']
+```
 
-        *   Use `--add` to avoid overwriting the previous list values (whitelist, monitored, etc.):  
-              `trakts config set players.monitored mpv vlc`  
-              `trakts config set --add players.monitored plex mpc-hc`  
-              will have final value: 
+##### Options
+* `--all`: List *ALL* the config parameters, including those not overriden by the user.
 
-                User config updated with 'players.monitored = ['mpv', 'vlc', 'plex', 'mpc-hc']'
-    *   `unset`: Reset a config value to its default.
+#### set
+Set the value for a config parameter, overriding the previous value.
 
-*   `init`: Runs the initial setup of the scrobbler.
-*   `log`: Access the log file, mainly for debugging purposes.  
-    Subcommands: (Run as `trakts log <subcommand>`)
-    *   `open`: Opens the latest log file in your default editor.
-    *   `path`: Prints the location of the log file.
-*   `plex`: Command to run the auth flow for Plex.
-    You can pass `--force` option to make it ignore the existing token, and force the authentication again.
-*   `run`: Run the scrobbler in the foreground. Mainly needed in case you have disabled the autostart service, and want to run the app manually.
-*   `start`: Starts the trakt-scrobbler service. If already running, does nothing.
-    *   Use `--restart` to force restart the service.
-*   `status`: Shows the status trakt-scrobbler service.
-*   `stop`: Stops the trakt-scrobbler service.
-*   `whitelist`: Shortcut command to add folder(s) to whitelist in config.
-    *   `add`: Add folder(s) to whitelist. Don't forget to restart the scrobbler (`trakts start --restart`) after this.  
-           Eg: `trakts whitelist add D:\Media\Movies "C:\Users\My Name\Shows"`  
-        *For folders containing spaces, use double quotes*
+*   Separate multiple values with spaces.
+```bash
+$ trakts config set players.monitored mpv vlc mpc-be
+User config updated with 'players.monitored = ['mpv', 'vlc', 'mpc-be']'
+```
+*   For values containing space(s), surround them with double-quotes.
+```bash
+$ trakts config set fileinfo.whitelist D:\Media\Movies "C:\Users\My Name\Shows"
+User config updated with 'fileinfo.whitelist = ['D:\\Media\\Movies', 'C:\\Users\\My Name\\Shows']'
+```
 
-    *   `show`: List the current folders in whitelist.
-    *   `remove`: Interactively remove folder(s) from whitelist.
-    *   `test`: Check whether the given file/folder is in the whitelist.
+##### Options
+* `--add`: Avoid overwriting the previous list values (whitelist, monitored, etc.).<br>
+```bash    
+$ trakts config set players.monitored mpv vlc
+User config updated with 'players.monitored = ['mpv', 'vlc']'
+$ trakts config set --add players.monitored plex mpc-hc  # NOTE "--add" used here
+User config updated with 'players.monitored = ['mpv', 'vlc', 'plex', 'mpc-hc']'
+```
+
+#### unset
+Reset a config value to its default.
+```bash
+$ trakts config unset players.mpc-hc.poll_interval
+Successfully unset players.mpc-hc.poll_interval
+```
+
+## init
+Runs the initial setup of the scrobbler.
+
+```bash
+$ trakts init
+```
+
+## log
+Access the log file, mainly for debugging purposes.  
+
+```bash
+$ trakts log <subcommand>
+```
+
+### Subcommands
+#### open
+Opens the latest log file in your default editor. If this doesn't work, use the path command and open the file yourself.
+
+#### path
+Prints the location of the log file.
+
+## plex
+Command to run the auth flow for Plex.
+
+```bash
+$ trakts plex
+```
+
+##### Options
+* `--force`: Ignore the existing token, and force the authentication again.
+
+## run
+Run the scrobbler in the foreground. Mainly needed in case you have disabled the autostart service, and want to run the app manually.
+
+```bash
+$ trakts run
+```
+
+## start
+Starts the trakt-scrobbler service. If already running, does nothing.
+
+```bash
+$ trakts start
+```
+
+##### Options
+* `--restart`: Force restart the service.
+
+## status
+Shows the status of trakt-scrobbler service.
+
+```bash
+$ trakts status
+```
+
+## stop
+Stops the trakt-scrobbler service.
+
+```bash
+$ trakts stop
+```
+
+## whitelist
+Shortcut command to add folder(s) to whitelist in config.
+
+```bash
+$ trakts whitelist <subcommand>
+```
+
+### Subcommands
+#### add
+Add folder(s) to whitelist. Don't forget to restart the scrobbler after this.
+```bash
+$ trakts whitelist add D:\Media\Movies "C:\Users\My Name\Shows"
+```
+* For folders containing spaces, use double quotes
+
+#### show
+List the current folders in whitelist.
+```bash
+$ trakts whitelist show
+```
+
+#### remove
+Interactively remove folder(s) from whitelist.
+```bash
+$ trakts whitelist remove
+# follow the on screen instructions now
+```
+
+#### test
+Check whether the given file/folder is in the whitelist.
+```bash
+$ trakts whitelist test D:\Media\Movies
+```
