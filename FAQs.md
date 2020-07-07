@@ -11,7 +11,7 @@ First, look through the log file (using the `trakts log` command) to see what we
 
 ### How to update from pre 1.0.0 versions?
 
-There has been a major UX overhaul with v1.0.0, due to the introduction of the `trakts` command, changes in how config is stored and a much simpler way of installation. So long story short, you will have to remove the older version and re-install using the [new method](#installation). In some cases, you may also have to set some configuration parameters again, if you have custom overrides - use `trakts config` command for that.
+There has been a major UX overhaul with v1.0.0, due to the introduction of the `trakts` command, changes in how config is stored and a much simpler way of installation. So long story short, you will have to remove the older version and re-install using the [new method](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation). In some cases, you may also have to set some configuration parameters again, if you have custom overrides - use `trakts config` command for that.
 
 #### Old version uninstall steps
 In a terminal/command prompt, run the following commands:
@@ -39,7 +39,7 @@ You should also uninstall poetry if you don't require it:
 If poetry is not installed on your system, you must have used `pipenv`.
 *    For uninstallation, replace `poetry env remove python3` with `pipenv --rm` in the steps above. To remove `pipenv` itself, use `pip uninstall pipenv`.
 
-After this, you can install the new version using steps in [Installation](#installation) section.
+After this, you can install the new version using steps in [Installation](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation) section.
 
 ## Where is the log file/other data stored?
 
