@@ -6,5 +6,5 @@ Welcome to the trakt-scrobbler wiki!
 
 Other info:
 * [How it works](https://github.com/iamkroot/trakt-scrobbler/wiki/How-It-Works)
-* [CLI Reference](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference)
+* [`trakts` Command Usage](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference)
 * [Configuration](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration)
