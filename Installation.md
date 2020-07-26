@@ -20,6 +20,11 @@
 5.  Run `pipx install trakt-scrobbler`. You will now have the [`trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference) available.  
 6.  Run `trakts init`. You will be prompted to select the players to be monitored, and authorize the app to access the Trakt.tv API on your behalf. Follow the steps on screen to finish the process.
 
+## Next Steps
+1. [Players Setup](https://github.com/iamkroot/trakt-scrobbler/wiki/Players-Setup)
+2. [Read FAQ](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs)
+3. [How to use the `trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference)
+
 # Variations
 ## SOCKS Proxy support
 In step 5, use `pipx install "trakt-scrobbler[socks]"`. Replace `install` with `upgrade` if you have already installed the scrobbler. See [Configuration Reference](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration#proxies) section to see how to set up the proxy.
