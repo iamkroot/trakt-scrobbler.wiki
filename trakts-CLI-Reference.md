@@ -2,7 +2,7 @@
 All commands have descriptive help messages available. So in case of doubt, simply add `--help` to the (sub)command to see the help docs (Example: `trakts autostart --help` and `trakts --help`). For reference, the various available commands are:
 
 ## auth
-Shows the status of the trakt authentication. If no token is found, or if the token in expired, it runs the authetication flow for [trakt.tv](https://trakt.tv).
+Shows the status of the trakt authentication. If no token is found, or if the token in expired, it runs the authentication flow for [trakt.tv](https://trakt.tv).
 
 ```bash
 $ trakts auth
