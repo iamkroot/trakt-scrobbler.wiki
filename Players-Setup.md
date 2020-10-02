@@ -6,6 +6,11 @@ Enable the Lua Web Interface from advanced options. Don't forget to specify the 
 # Plex
 No server side set up is required, as the app uses the existing API. Do note that since this is a polling based approach, it will be inferior to Webhooks. So if you are a premium user of Plex, it is recommended to use that directly. This app is mainly useful for those users who don't need most of the features of Plex Pass.
 
+**User Filter:** By default, there is no filtering of activity. However, if you have multiple users on plex, scrobbling from all of them can pollute your Trakt history. You can configure the scrobbler to track activity for only a single plex user.
+
+Run: `trakts config set players.plex.scrobble_user <USERNAME>` 
+	(replace `<USERNAME>` with whatever Plex shows as name of the user in the UI)
+
 # MPV
 Enable the [JSON IPC](https://mpv.io/manual/master/#json-ipc), **either** via .conf file or as a command line option:
 *   **mpv.conf** (Recommended): Add `input-ipc-server=<path>` to the top of the [`mpv.conf` file](https://mpv.io/manual/master/#configuration-files). (Linux/Mac: `~/.config/mpv/mpv.conf`, Windows: `C:\users\<USERNAME>\AppData\Roaming\mpv\mpv.conf`)
