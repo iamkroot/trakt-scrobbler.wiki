@@ -1,9 +1,6 @@
 # Enabling monitors
-If you missed setting the monitored players option when you ran `trakts init`, or if you want to switch to another player, you can run use the [`trakts config`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#set) command for it:
-```bash
-$ trakts config set players.monitored mpv vlc mpc-be
-User config updated with 'players.monitored = ['mpv', 'vlc', 'mpc-be']'
-```
+A major feature of this scrobbler is that it is designed in a way that can support multiple media players. To do so, every player has a corresponding "Monitor", which needs to be enabled if you want the app to pick up media events from that player (in addition to the player-specific setup mentioned in later sections).
+
 Player | Monitor Name
 ---|---
 VLC|vlc
@@ -11,6 +8,12 @@ Plex|plex
 MPV|mpv
 MPC-HC|mpc-hc
 MPC-BE|mpc-be
+
+If you missed setting the monitored players option when you ran `trakts init`, or if you want to switch to another player, you can use the [`trakts config set`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#set) command for doing so:
+```bash
+$ trakts config set players.monitored mpv vlc mpc-be
+User config updated with 'players.monitored = ['mpv', 'vlc', 'mpc-be']'
+```
 
 # VLC
 Enable the Lua Web Interface from advanced options. **Don't forget to specify the password in Lua options.**
