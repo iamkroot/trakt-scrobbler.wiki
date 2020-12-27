@@ -1,3 +1,17 @@
+# Enabling monitors
+If you missed setting the monitored players option when you ran `trakts init`, or if you want to switch to another player, you can run use the [`trakts config`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#set) command for it:
+```bash
+$ trakts config set players.monitored mpv vlc mpc-be
+User config updated with 'players.monitored = ['mpv', 'vlc', 'mpc-be']'
+```
+Player | Monitor Name
+---|---
+VLC|vlc
+Plex|plex
+MPV|mpv
+MPC-HC|mpc-hc
+MPC-BE|mpc-be
+
 # VLC
 Enable the Lua Web Interface from advanced options. **Don't forget to specify the password in Lua options.**
 
