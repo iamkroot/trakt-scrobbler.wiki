@@ -25,6 +25,9 @@
 2. [Read FAQ](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs)
 3. [How to use the `trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference)
 
+## Updating
+The scrobbler keeps getting updated with bug fixes and new features. Make sure to regularly (once a month should be enough) run the update command: `pipx upgrade trakt-scrobbler` to fetch the latest changes.
+
 # Variations
 In the following commands, replace `install` with `install --force` if you have already installed the scrobbler.
 
