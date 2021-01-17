@@ -1,5 +1,5 @@
   
-* For Arch (and its derivatives) users: An AUR package exists at [trakt-scrobbler](https://aur.archlinux.org/packages/trakt-scrobbler/), thanks to [@ahmubashshir](https://github.com/ahmubashshir).
+* For users of Arch Linux (and its derivatives): An AUR package exists at [trakt-scrobbler](https://aur.archlinux.org/packages/trakt-scrobbler/), thanks to [@ahmubashshir](https://github.com/ahmubashshir).
 
 # Linux/Mac/Windows Installation Steps
 1.  Open a terminal/powershell.
