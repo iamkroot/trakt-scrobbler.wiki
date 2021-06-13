@@ -68,7 +68,7 @@ In addition, we also support auto-detection of `<ipc_path>` by reading the confi
 Setup steps:
 1. Go to Settings -> Advanced
 2. Open `Mplayer/mpv` tab
-3. Set `Options` to `--input-ipc-server=/tmp/smplayer_mpv_socket`
+3. Set `Options` to `--input-ipc-server=<ipc_path>` (see [IPC Path](#ipc-path) section for value of `<ipc_path>`)
 4. Save
 5. Restart scrobbler with `trakts start --restart`
 
@@ -78,7 +78,7 @@ Setup steps:
 Setup steps:
 1. Open [syncplay client configuration](https://syncplay.pl/guide/client/)
 2. Set player to `mpv` (needless to say, [mpv](https://mpv.io/) has to be installed first)
-3. Set `Player Arguments (if any)` to `--input-ipc-server=/tmp/syncplay_mpv_socket`
+3. Set `Player Arguments (if any)` to `--input-ipc-server=<ipc_path>` (see [IPC Path](#ipc-path) section for value of `<ipc_path>`)
 4. Save configuration
 5. Restart scrobbler with `trakts start --restart`
 
