@@ -2,8 +2,10 @@
 
 # Installation Steps
 1.  Open a terminal/powershell.
-2.  Ensure you have [Python 3.7](https://www.python.org/downloads/) or higher installed, and in your system `PATH`. (Check by running `python --version`)
-3.  Ensure `pip` is installed. (Check: `pip --version`)
+2.  Ensure you have [Python 3.7](https://www.python.org/downloads/) or higher installed, and in your system `PATH`.
+    * Check by running `python --version`
+3.  Ensure `pip` is installed.
+    * Check: `pip --version`
 4.  Install [`pipx`](https://pipxproject.github.io/pipx/):  
     * MacOS:
         ```bash
@@ -25,8 +27,8 @@
 
 ## Next Steps
 1. [Players Setup](https://github.com/iamkroot/trakt-scrobbler/wiki/Players-Setup) (Mandatory!)
-2. [Read FAQ](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs)
-3. [How to use the `trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference)
+2. [Read FAQ](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs) (Recommended)
+3. [`trakts` Command Usage](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference) (So you don't keep re-running `trakts init` every time you need to change the whitelist (there's a [better way](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#whitelist)!), among other things)
 
 ## Updating
 The scrobbler keeps getting updated with bug fixes and new features. Make sure to regularly (once a month should be enough) run the update command to fetch the latest changes. See [How to update](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs#how-to-update).
