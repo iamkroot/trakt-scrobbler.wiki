@@ -111,6 +111,27 @@ Opens the latest log file in your default editor. If this doesn't work, use the 
 #### path
 Prints the location of the log file.
 
+## lookup
+Searches for the given name on Trakt.
+
+```bash
+$ trakts lookup Breaking Bad
+```
+
+* You can specify a year to limit the results
+
+```bash
+$ trakts lookup Inglorious Basterds --year 2009
+```
+
+* You can specify the type (`movie`/`show`)
+
+```bash
+$ trakts lookup --type show Breaking Bad
+```
+
+* By default, only the top 3 results are fetched. Use a combination of `--limit` (number of results per page) and `--page` (page number) options to get more results.
+
 ## plex
 Command to run the auth flow for Plex.
 

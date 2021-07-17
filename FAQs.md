@@ -3,10 +3,16 @@
 
 First, look through the log file (using the `trakts log` command) to see what went wrong. If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
 
+## How to fix a wrongly recognized show/movie?
+* On some rare occasions, you may find that the app is scrobbling the wrong show/movie, or that it gave a `404 Not Found`, or `Trakt search yielded no results` in the log file.
+* Currently, the solution is to manually specify the desired show/movie
+* To do so, you need to edit `trakt_cache.json` (see [Where is the log file/other data stored?](#where-is-the-log-fileother-data-stored)) with the Trakt ID of the media you want
+* How to find the Trakt ID? Use the [`trakts lookup`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#lookup) command to search for the desired show/movie and it will output the Trakt ID, along with some other info so that you can verify the media is correct.
+
 ## How to update?
 
 1.  Stop the app using `trakts stop`
-2.  Run `pipx upgrade trakt-scrobbler`
+2.  Run `pipx upgrade trakt-scrobbler` (if you want to install a beta version, add `--pip-args='pre'` at the end)
 3.  Start the app again using `trakts start`
 
 ### How to update from pre 1.0.0 versions?
