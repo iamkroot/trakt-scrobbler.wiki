@@ -161,11 +161,36 @@ $ trakts whitelist <subcommand>
 
 ### Subcommands
 #### add
-Add folder(s) to whitelist. Don't forget to restart the scrobbler after this.
+Add a path to whitelist. Don't forget to restart the scrobbler after this.
 ```bash
-$ trakts whitelist add D:\Media\Movies "C:\Users\My Name\Shows"
+$ trakts whitelist add D:\Media\My Movies
 ```
-* For folders containing spaces, use double quotes
+* You can add only one path at a time, and it is ok to have spaces in the path
+* It is recommended to surround the path with double quotes
+```bash
+$ trakts whitelist add "D:\Media\My Movies"
+```
+
+##### Remote URL patterns
+* For remote urls, we only support http(s) for now, and they can be of the form
+    `https://www.example.org/path/to/directory/`
+  and this will match all files under this directory. Example:
+    `https://www.example.org/path/to/directory/Season 1/S01E03.mp4`
+  
+* You can also specify a `*` to enable wildcard matching:
+    * `https://*.example.org/path/`
+    * `*://www.example.org/path/`
+    * `https://*.example.org/*`
+  will all match the url `https://www.example.org/path/to/directory/Season 1/S01E03.mp4`
+  
+* Finally, we also allow http authentication fields in the url pattern:
+    `https://username:password@example.org/path/`
+  is ok (useful for some self-hosted servers).
+  
+* See https://github.com/jessepollak/urlmatch#examples for more examples.
+  
+* For extracting media info, we use the path portion of the url only, ignoring the domain name.
+  So in the above example, we use `path/to/directory/Season 1/S01E03.mp4` for figuring out the media info.
 
 #### show
 List the current folders in whitelist.
