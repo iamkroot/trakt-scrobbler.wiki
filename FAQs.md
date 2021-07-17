@@ -15,6 +15,15 @@ First, look through the log file (using the `trakts log` command) to see what we
 2.  Run `pipx upgrade trakt-scrobbler` (if you want to install a beta version, add `--pip-args='pre'` at the end)
 3.  Start the app again using `trakts start`
 
+## Where is the log file/other data stored?
+
+*   **Linux:** `~/.local/share/trakt-scrobbler/`
+*   **Mac:** `~/Library/Application Support/trakt-scrobbler/`
+*   **Windows:** `%APPDATA%\trakt-scrobbler\`
+
+The latest log is stored in a file named `trakt_scrobbler.log`; older logs can be found in the files `...log.1`, `...log.2`, and so on.
+Everything is in human readable form, so that you can figure out what data is used by the app. While submitting a bug report, be sure to include the log file contents.
+
 ### How to update from pre 1.0.0 versions?
 
 There has been a major UX overhaul with v1.0.0, due to the introduction of the `trakts` command, changes in how config is stored and a much simpler way of installation. So long story short, you will have to remove the older version and re-install using the [new method](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation). In some cases, you may also have to set some configuration parameters again, if you have custom overrides - use `trakts config` command for that.
@@ -46,12 +55,3 @@ If poetry is not installed on your system, you must have used `pipenv`.
 *    For uninstallation, replace `poetry env remove python3` with `pipenv --rm` in the steps above. To remove `pipenv` itself, use `pip uninstall pipenv`.
 
 After this, you can install the new version using steps in [Installation](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation) section.
-
-## Where is the log file/other data stored?
-
-*   **Linux:** `~/.local/share/trakt-scrobbler/`
-*   **Mac:** `~/Library/Application Support/trakt-scrobbler/`
-*   **Windows:** `%APPDATA%\trakt-scrobbler\`
-
-The latest log is stored in a file named `trakt_scrobbler.log`; older logs can be found in the files `...log.1`, `...log.2`, and so on.
-Everything is in human readable form, so that you can figure out what data is used by the app. While submitting a bug report, be sure to include the log file contents.
