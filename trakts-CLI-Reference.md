@@ -194,18 +194,19 @@ $ trakts whitelist add "D:\Media\My Movies"
 
 ##### Remote URL patterns
 * For remote urls, we only support http(s) for now, and they can be of the form
-    `https://www.example.org/path/to/directory/`
+    `https://www.example.org/path/to/directory`
   and this will match all files under this directory. Example:
     `https://www.example.org/path/to/directory/Season 1/S01E03.mp4`
   
 * You can also specify a `*` to enable wildcard matching:
-    * `https://*.example.org/path/`
-    * `*://www.example.org/path/`
+    * `https://www.example.org/path/*`
+    * `https://*.example.org/path`
+    * `*://www.example.org/path`
     * `https://*.example.org/*`
   will all match the url `https://www.example.org/path/to/directory/Season 1/S01E03.mp4`
   
 * Finally, we also allow http authentication fields in the url pattern:
-    `https://username:password@example.org/path/`
+    `https://username:password@example.org/path`
   is ok (useful for some self-hosted servers).
   
 * See https://github.com/jessepollak/urlmatch#examples for more examples.
