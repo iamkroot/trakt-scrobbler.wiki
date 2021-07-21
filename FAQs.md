@@ -1,7 +1,7 @@
 
 ## It doesn't work. What do I do?
 
-First, look through the log file (using the `trakts log` command) to see what went wrong. If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
+First, look through the log file (using the [`trakts log`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#log) command) to see what went wrong. If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
 
 ## How to fix a wrongly recognized show/movie?
 * On some rare occasions, you may find that the app is scrobbling the wrong show/movie, or that it gave a `404 Not Found`, or `Trakt search yielded no results` in the log file.
