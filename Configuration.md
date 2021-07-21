@@ -77,13 +77,13 @@ $ trakts config set --add fileinfo.include_regexes.episode ".*/(?P<title>.+?)(\s
 This adds a new regex string (everything between the `"`) to the list of episode regexes, which can be used to extract info from Anime episodes of the form `Name of anime [720p]/12 - episode name.mkv`
 *   To learn more about regexes, use [regexone.com](https://regexone.com/) and to test your patterns, use [regex101.com](https://regex101.com/) in Python mode.
 *   The regex should have posix-like path (folders separated by `/`), and shouldn't use Windows' `\` to separate directories.
-*   The minimum required information is the title of the file, and episode number in the case of TV Shows. If season is not found, it defaults to 1.
+*   The minimum required information is the title of the file, and episode number in the case of TV Shows.
 *   If season is not provided, it will default to `1`. This is mainly useful for anime since they don't follow the SxxExx format and fail to be recognized by the default parser. 
 
 ## `players`
 
 ### `monitored`
-Specify players which are to be monitored for scrobbling. Valid values are: `mpc-be`, `mpc-hc`, `mpv`, `plex`, `vlc`. (Default: `[]`, no player is monitored)
+Specify players which are to be monitored for scrobbling. Valid values should be taken from taken from the table in section [Enabling monitors](https://github.com/iamkroot/trakt-scrobbler/wiki/Players-Setup#enabling-monitors). (Default: `[]`, no player is monitored)
 
 ```bash
 $ trakts config set --add players.monitored vlc
