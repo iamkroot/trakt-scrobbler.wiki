@@ -13,8 +13,9 @@
 ## What happens when there is no internet connection?
 * Generally, this app provides "live" updates to trakt regarding your playing status.
 * However, it may happen that the app is unable to communicate with trakt servers (probably due to connection issues), and thus scrobbling updates won't be meaningful.
-* For such cases, the app maintains a "backlog cleaner" which remembers the media that you have finished watching (progress > 80%) and will try to sync that information with trakt the next time its servers are reachable.
-* See [`backlog`](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration#backlog) for configuring some parameters related to this
+* For such cases, the app maintains a **Backlog Cleaner**, which remembers the media that you have finished watching (progress > 80%). (Storing other info like start/pause scrobbles is unnecessary)
+* It will try to sync that information with trakt.tv the next time its servers are reachable.
+* See [`backlog`](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration#backlog) for configuring some parameters related to this.
 
 ## How to update?
 
