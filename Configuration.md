@@ -65,6 +65,7 @@ proxies:
 *   If empty, all files played in the player are scanned. This is the default.
 *   You can prevent the program from scanning all played files if your shows and movies are located in fixed directories.
 *   If possible you should use this option to minimize traffic on the Trakt API.
+*   You can also specify patterns for remote urls. See [Remote URL patterns](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#remote-url-patterns)
 *   See [`whitelist` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#whitelist) for a shortcut to manage this setting.
 
 ### `include_regexes`
