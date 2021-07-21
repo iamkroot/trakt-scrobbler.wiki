@@ -20,7 +20,7 @@
         (Windows users may require a reboot after this step)
 5.  Run `pipx install trakt-scrobbler`
     * Check out the [Variations](#variations) section for extra modifications to the installation.
-    * You will now have the [`trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference) available! (Again, Windows users might need a restart here)
+    * You will now have the [`trakts` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference) available!
 6.  Run `trakts init`
     * You will be prompted to select the players to be monitored, and authorize the app to access the Trakt.tv API on your behalf. Follow the steps on screen to finish the process.
     * It is *okay* if you mess up at this step. It is completely safe to re-run the command if you need to restart from the top.
