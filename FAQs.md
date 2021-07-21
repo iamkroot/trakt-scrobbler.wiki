@@ -1,13 +1,20 @@
-
-## It doesn't work. What do I do?
-
-First, look through the log file (using the [`trakts log`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#log) command) to see what went wrong. If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
+## Something is broken. What do I do?
+* First, look through the log file (using the [`trakts log`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#log) command) to see what went wrong.
+* The error/warning will mostly be near the end of the file.
+* Try [searching the issue tracker](https://github.com/iamkroot/trakt-scrobbler/issues?q=is%3Aissue). Someone else is bound to have encountered this before.
+* If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
 
 ## How to fix a wrongly recognized show/movie?
 * On some rare occasions, you may find that the app is scrobbling the wrong show/movie, or that it gave a `404 Not Found`, or `Trakt search yielded no results` in the log file.
 * Currently, the solution is to manually specify the desired show/movie
 * To do so, you need to edit `trakt_cache.json` (see [Where is the log file/other data stored?](#where-is-the-log-fileother-data-stored)) with the Trakt ID of the media you want
 * How to find the Trakt ID? Use the [`trakts lookup`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#lookup) command to search for the desired show/movie and it will output the Trakt ID, along with some other info so that you can verify the media is correct.
+
+## What happens when there is no internet connection?
+* Generally, this app provides "live" updates to trakt regarding your playing status.
+* However, it may happen that the app is unable to communicate with trakt servers (probably due to connection issues), and thus scrobbling updates won't be meaningful.
+* For such cases, the app maintains a "backlog cleaner" which remembers the media that you have finished watching (progress > 80%) and will try to sync that information with trakt the next time its servers are reachable.
+* See [`backlog`](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration#backlog) for configuring some parameters related to this
 
 ## How to update?
 
