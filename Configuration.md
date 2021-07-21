@@ -20,10 +20,27 @@
 ## `general`
 
 ### `enable_notifs`
-Enable notifications after successful scrobbles. (Default: `true`)
-
+*   Enables various notifications for stuff like scrobbles and errors (Default: `true`)
 ```bash
 $ trakts config set general.enable_notifs false
+```
+
+*   You can also individually toggle the notifications for specific categories:
+    *   `exception`: For notifying you of errors in the program, recommended to keep enabled.
+    *   `misc`: Miscellaneous stuff
+    *   `scrobble`: Various scrobble notifications. Can be set to `true`/`false` to enable/disable all sub-categories. 
+        *   `start`
+        *   `pause`
+        *   `resume`
+        *   `stop`
+    *   `trakt`: For some trakt related notifications (like "no search results")
+
+* Example: To enable notifications of only start and stop sub-categories: 
+
+```bash
+$ trakts config set general.enable_notifs.scrobble.pause false
+
+$ trakts config set general.enable_notifs.scrobble.resume false
 ```
 
 ### `proxies`
