@@ -31,13 +31,23 @@ Detailed instructions can be found [here](https://github.com/azrafe7/vlc4youtube
 
 No server side set up is required, as the app uses the existing API. Do note that since this is a polling based approach, it will be inferior to Webhooks. So if you are a premium user of Plex, it is recommended to use that directly. This app is mainly useful for those users who don't need most of the features of Plex Pass.
 
-**User Filter:** By default, there is no filtering of activity. However, if you have multiple users on plex, scrobbling from all of them can pollute your Trakt history. You can configure the scrobbler to track activity for only a single plex user.
+## User Filter
+By default, there is no filtering of activity. However, if you have multiple users on plex, scrobbling from all of them can pollute your Trakt history. You can configure the scrobbler to track activity for only a single plex user.
 
 Run: `trakts config set players.plex.scrobble_user <USERNAME>` 
 	(replace `<USERNAME>` with whatever Plex shows as name of the user in the UI)
 
-**Separate Server Machine:** If your plex server is different from where the scrobbler is set up, you need to specify that hostname.
+## Separate Server Machine
+If your plex server is different from where the scrobbler is set up, you need to specify that hostname.
 Run: `trakts config set players.plex.ip <HOSTNAME or IP>`
+
+## Plex Token
+If you already have the plex token available and do not want to enter your credentials during `trakts init`, follow these steps _before_ running `init`:
+1. Run `trakts plex --token`
+2. Enter the token after the prompt
+3. Run `trakts init`
+
+If you simply want to clear the token and re-authenticate with plex, use [`trakts plex --force`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#plex).
 
 # MPV
 [Enable monitor](#enabling-monitors): `mpv`
