@@ -36,6 +36,9 @@ No server side set up is required, as the app uses the existing API. Do note tha
 Run: `trakts config set players.plex.scrobble_user <USERNAME>` 
 	(replace `<USERNAME>` with whatever Plex shows as name of the user in the UI)
 
+**Separate Server Machine:** If your plex server is different from where the scrobbler is set up, you need to specify that hostname.
+Run: `trakts config set players.plex.ip <HOSTNAME or IP>`
+
 # MPV
 [Enable monitor](#enabling-monitors): `mpv`
 
