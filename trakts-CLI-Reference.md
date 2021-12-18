@@ -204,7 +204,7 @@ $ trakts whitelist add "D:\Media\My Movies"
     * `*://www.example.org/path`
     * `https://*.example.org/*`
   will all match the url `https://www.example.org/path/to/directory/Season 1/S01E03.mp4`
-  
+    * Please note that a pattern with a `/` at the end (`https://example.org/directory/`) will *not* match any files under that directory. If you need to match any subpath, you need to have a `*`: `https://example.org/directory/*`.
 * Finally, we also allow http authentication fields in the url pattern:
     `https://username:password@example.org/path`
   is ok (useful for some self-hosted servers).
