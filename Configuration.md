@@ -43,6 +43,17 @@ $ trakts config set general.enable_notifs.scrobble.pause false
 $ trakts config set general.enable_notifs.scrobble.resume false
 ```
 
+### `allowed_scrobbles`
+*   Specifies the kinds of scrobbles that are sent to trakt (Default: `{episode: all, movie: all}`)
+```bash
+$ trakts config set general.allowed_scrobbles.movie none
+
+$ trakts config set general.allowed_scrobbles.episode stop-only
+```
+This will disable all scrobbles for movies, and will only send "stop" scrobbles for episodes.
+*   Allowed values: `all` (=send "start", "stop" and "pause"), `none` (=send nothing), `stop-only` (=send only "stop")
+
+
 ### `proxies`
 (Default: `{}`)
 *   Defines the proxies to be used for external connections.
@@ -59,6 +70,8 @@ proxies:
 
 
 ## `fileinfo`
+* Note that these configs are not applicable to the Plex monitor, since we do not depend on file paths for extracting media information in that case.
+
 ### `whitelist`
 
 *   List of directories you want to be scanned for shows or movies.
@@ -67,6 +80,16 @@ proxies:
 *   If possible you should use this option to minimize traffic on the Trakt API.
 *   You can also specify patterns for remote urls. See [Remote URL patterns](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#remote-url-patterns)
 *   See [`whitelist` command](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#whitelist) for a shortcut to manage this setting.
+
+### `exclude_patterns`
+*   List of [regex patterns](https://en.wikipedia.org/wiki/Regular_expression)
+*   Files matching any of these patterns will never be scrobbled, _even if they are whitelisted_.
+*   Can be used to ignore some common sub-directories, such as `Featurettes` or `Extras`
+
+```bash
+$ trakts config set --add fileinfo.exclude_patterns ".*/Featurettes/.*"
+```
+This will cause the app to ignore any files that come under a "Featurettes" subdirectory.
 
 ### `include_regexes`
 (Default: `{movie = [], episode = []}`)
