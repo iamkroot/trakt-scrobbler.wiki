@@ -173,6 +173,20 @@ Stops the trakt-scrobbler service.
 $ trakts stop
 ```
 
+## test
+Tests the connection with a player.
+
+```bash
+$ trakts test vlc
+```
+
+* Start the player and load some whitelisted media file into it.
+* Add `-vvv` at the end to get detailed debug info for troubleshooting.
+
+```bash
+$ trakts test mpv -vvv
+```
+
 ## whitelist
 Shortcut command to add folder(s) to whitelist in config.
 
