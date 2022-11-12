@@ -5,10 +5,7 @@
 * If you are unable to fix the problem, feel free to create an [Issue](https://github.com/iamkroot/trakt-scrobbler/issues).
 
 ## How to fix a wrongly recognized show/movie?
-* On some rare occasions, you may find that the app is scrobbling the wrong show/movie, or that it gave a `404 Not Found`, or `Trakt search yielded no results` in the log file.
-* Currently, the solution is to manually specify the desired show/movie
-* To do so, you need to edit `trakt_cache.json` (see [Where is the log file/other data stored?](#where-is-the-log-fileother-data-stored)) with the Trakt ID of the media you want
-* How to find the Trakt ID? Use the [`trakts lookup`](https://github.com/iamkroot/trakt-scrobbler/wiki/trakts-CLI-Reference#lookup) command to search for the desired show/movie and it will output the Trakt ID, along with some other info so that you can verify the media is correct.
+See [Metadata Remap](https://github.com/iamkroot/trakt-scrobbler/wiki/Metadata-Remap)
 
 ## What happens when there is no internet connection?
 * Generally, this app provides "live" updates to trakt regarding your playing status.
