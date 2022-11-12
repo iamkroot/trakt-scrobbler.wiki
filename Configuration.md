@@ -43,6 +43,34 @@ $ trakts config set general.enable_notifs.scrobble.pause false
 $ trakts config set general.enable_notifs.scrobble.resume false
 ```
 
+### `notif_actions`
+*   Configures the actions to interact with notifications where available.
+
+*   Example: Provides a "Open on trakt.tv" button after each scrobble.
+
+#### `enabled`
+*   Enables notification actions (Default: `true`)
+```bash
+$ trakts config set general.notif_actions.enabled false
+```
+
+*   You can toggle individual categories in the same way as [`enable_notifs`](`enable_notifs`)
+
+*   Example: To only show the scrobble actions when stopping the playback:
+
+```bash
+$ trakts config set general.notif_actions.enabled.scrobble false  # first, disable all actions
+
+$ trakts config set general.notif_actions.enabled.scrobble.stop true  # then, enable actions only for stop
+```
+
+#### `primary_interface`
+*   how to interact with the first (most prominent) action (Default: `button`)
+    * `button`: Show a button in the notification popup. Supported everywhere but looks ugly.
+    * `click`: Entire notification is clickable, will hide the button. Can lead to a de-cluttered UI.
+
+*   if there are multiple actions they will still show up as buttons
+
 ### `allowed_scrobbles`
 *   Specifies the kinds of scrobbles that are sent to trakt (Default: `{episode: all, movie: all}`)
 ```bash
