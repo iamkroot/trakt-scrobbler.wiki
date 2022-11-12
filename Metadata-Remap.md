@@ -31,14 +31,15 @@ id.trakt_slug = "mulan-2020" # (got the slug from url)
 match.path = "D:/Movies/Mulan.mkv"
 ```
 
-### File format
-* This is a file in [TOML format](https://toml.io/).
-* It should be placed under the app's data directory, next to the `config.yaml` file. See [Where is the log file/other data stored?](#where-is-the-log-fileother-data-stored)
-
 ### Advanced remapping
 * We also support cases when you need to change the episode/season numbers, or any other arbitrary information. See [schema](#schema)
 
-### schema
+### File format
+* This is a file in [TOML format](https://toml.io/).
+* It should be placed under the app's data directory, next to the `config.yaml` file. See [Where is the log file/other data stored?](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs#where-is-the-log-fileother-data-stored)
+* See [#214](https://github.com/iamkroot/trakt-scrobbler/pull/214#issuecomment-1272374298) for a large example.
+
+#### schema
 ```
 there should be a toplevel key "rules", which is a list of the following-
 [match]
@@ -66,8 +67,6 @@ there should be a toplevel key "rules", which is a list of the following-
   - will be added to the episode number extracted from path/regex
 ```
 
-* For an example, see [#214](https://github.com/iamkroot/trakt-scrobbler/pull/214#issuecomment-1272374298)
-
-## Regexes
+## Custom Regexes
 
 * See [`include_regexes`](https://github.com/iamkroot/trakt-scrobbler/wiki/Configuration#include_regexes)
