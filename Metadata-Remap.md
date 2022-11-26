@@ -37,7 +37,6 @@ match.path = "D:/Movies/Mulan.mkv"
 ### File format
 * This is a file in [TOML format](https://toml.io/).
 * It should be placed under the app's data directory, next to the `config.yaml` file. See [Where is the log file/other data stored?](https://github.com/iamkroot/trakt-scrobbler/wiki/FAQs#where-is-the-log-fileother-data-stored)
-* See [#214](https://github.com/iamkroot/trakt-scrobbler/pull/214#issuecomment-1272374298) for a large example.
 
 #### schema
 ```
@@ -66,6 +65,38 @@ there should be a toplevel key "rules", which is a list of the following-
   - any integer (positive or negative)
   - will be added to the episode number extracted from path/regex
 ```
+
+### Sample usecases
+1. Incorrect ID (explained above)
+  ```toml
+  [[rules]]
+  # specify which media you want to override
+  match.title = "Mulan"
+
+  # now, specify the override
+  type = "movie"
+  id.trakt_slug = "mulan-2020" # (got the slug from url)
+  ```
+
+2. Playing some file from youtube-
+  ```toml
+  [[rules]]
+  match.path = "https://www\\.youtube\\.com/watch\\?v=eJ3RzGoQC4s"
+  id.trakt_slug = "the-century-of-the-self"
+  type = "episode"
+
+  season = 1
+  episode = "1:4"
+  ```
+  * The video at the URL in `match.path` contains all 4 episodes for the documentary "The Century of the Self".
+    * We can capture this by specifying `episode = "1:4"`
+  * Note that `match.path` is a regex pattern, so it _needs_ to escape [regex meta characters](https://docs.python.org/3/howto/regex.html#matching-characters)
+  * This will not work unless we also have `https://www.youtube.com/watch?v=eJ3RzGoQC4s` added to `fileinfo.whitelist` section in the config.
+    * `trakts config set --add fileinfo.whitelist "https://www.youtube.com/watch?v=eJ3RzGoQC4s"`
+    * Note that the path whitelist entry in _not_ a regex- no need to escape any character.
+
+3. Some complex matching
+  * See [#214](https://github.com/iamkroot/trakt-scrobbler/pull/214#issuecomment-1272374298) for a large example.
 
 ## Custom Regexes
 
