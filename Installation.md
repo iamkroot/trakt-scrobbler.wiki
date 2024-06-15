@@ -1,6 +1,6 @@
 # Installation Steps
 1.  Open a terminal/powershell.
-2.  Ensure you have [Python 3.8](https://www.python.org/downloads/) or higher installed, and in your system `PATH`.
+2.  Ensure you have [Python 3.9](https://www.python.org/downloads/) or higher installed, and in your system `PATH`.
     * Check by running `python --version`
 3.  Ensure `pip` is installed.
     * Check: `pip --version`
