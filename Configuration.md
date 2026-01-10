@@ -122,14 +122,28 @@ This will cause the app to ignore any files that come under a "Featurettes" subd
 ### `include_regexes`
 (Default: `{movie = [], episode = []}`)
 *   If you find that the default module for identifying media info ([guessit](https://github.com/guessit-io/guessit)) is misidentifying some titles, you can specify the regex for that file path.
+
+#### Example 1
 ```bash
-$ trakts config set --add fileinfo.include_regexes.episode ".*/(?P<title>.+?)(\s\[[0-9]{3,4}p\])?/(?P<episode>\d+) - (?:.*)"
+$ trakts config set --add fileinfo.include_regexes.episode '.*/(?P<title>.+?)(\s\[[0-9]{3,4}p\])?/(?P<episode>\d+) - (?:.*)'
 ```  
-This adds a new regex string (everything between the `"`) to the list of episode regexes, which can be used to extract info from Anime episodes of the form `Name of anime [720p]/12 - episode name.mkv`
+This adds a new regex string (everything between the `'`) to the list of episode regexes, which can be used to extract info from Anime episodes of the form `Name of anime [720p]/12 - episode name.mkv`
 *   To learn more about regexes, use [regexone.com](https://regexone.com/) and to test your patterns, use [regex101.com](https://regex101.com/) in Python mode.
 *   The regex should have posix-like path (folders separated by `/`), and shouldn't use Windows' `\` to separate directories.
 *   The minimum required information is the title of the file, and episode number in the case of TV Shows.
 *   If season is not provided, it will default to `1`. This is mainly useful for anime since they don't follow the SxxExx format and fail to be recognized by the default parser. 
+
+#### More examples
+
+```regex
+.*?/Breaking Bad \(2008\) Season 1-5 S01-S05 .*?/Season \d+/(?P<title>Breaking Bad) .*? - S(?P<season>\d+)E(?P<episode>\d+) - (?:.*)'
+
+(?#
+The next one matches a specific youtube video, extracts title from it. 
+This can now be processed by a remap rule to set correct name.
+)
+https://www\.youtube\.com/watch\?v=(?P<title>eJ3RzGoQC4s)
+```
 
 ## `players`
 
