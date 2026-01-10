@@ -29,6 +29,21 @@ See [Metadata Remap](https://github.com/iamkroot/trakt-scrobbler/wiki/Metadata-R
 The latest log is stored in a file named `trakt_scrobbler.log`; older logs can be found in the files `...log.1`, `...log.2`, and so on.
 Everything is in human readable form, so that you can figure out what data is used by the app. While submitting a bug report, be sure to include the log file contents.
 
+### How to update from pre 1.8.1 versions (those that used `pipx`)?
+
+This project has moved to using `uv` instead of `pipx` for managing the installation.
+
+#### Old version uninstall steps
+If you followed the old [Installation](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation) guide, run the following commands in a terminal/command prompt:
+1.  `trakts stop` to stop the background service.
+2.  `pipx uninstall trakt-scrobbler`
+
+You should also uninstall pipx if you don't require it:
+*   `osx`: `brew uninstall pipx`
+*   `linux/windows powershell`: `python3 -m pip uninstall pipx`
+
+After this, you can install the new version using steps in [Installation](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation) section.
+
 ### How to update from pre 1.0.0 versions?
 
 There has been a major UX overhaul with v1.0.0, due to the introduction of the `trakts` command, changes in how config is stored and a much simpler way of installation. So long story short, you will have to remove the older version and re-install using the [new method](https://github.com/iamkroot/trakt-scrobbler/wiki/Installation). In some cases, you may also have to set some configuration parameters again, if you have custom overrides - use `trakts config` command for that.
